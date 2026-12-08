@@ -125,11 +125,10 @@ Public Attributes</h2></td></tr>
 struct scran_variances::ModelGeneVariancesBuffers&lt; Stat_ &gt;</div><p>Buffers for <code><a class="el" href="namespacescran__variances.html#a157900d8d7e9a6de5bdcba49cc6b5369">model_gene_variances()</a></code> and friends. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">Stat_</td><td>Floating-point type of the output statistics.</td></tr>
+    <tr><td class="paramname">Stat_</td><td>Floating-point type of the output statistics. </td></tr>
   </table>
   </dd>
 </dl>
-<p>In general, the pointers in this class should <em>not</em> be set to <code>NULL</code>. The only exception is for instances of this class that are used as <code><a class="el" href="structscran__variances_1_1ModelGeneVariancesBlockedBuffers.html#a2b5059a052625bddab66169fe5b8184e">ModelGeneVariancesBlockedBuffers::average</a></code>, where setting the pointer to <code>NULL</code> will omit calculation of the corresponding average statistic. </p>
 </div><h2 class="groupheader">Member Data Documentation</h2>
 <a id="a29de1b21a9beabcef60c846809e34db9" name="a29de1b21a9beabcef60c846809e34db9"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a29de1b21a9beabcef60c846809e34db9">&#9670;&#160;</a></span>mean</h2>
@@ -179,7 +178,7 @@ template&lt;typename Stat_ &gt; </div>
       </table>
 </div><div class="memdoc">
 <p>Pointer to an array of length equal to the number of genes, containing the fitted value of the mean-variance trend for each gene.</p>
-<p>If this or <code><a class="el" href="#ac3d4543897b999856471e89d68dd6af8">ModelGeneVariancesBuffers::residual</a></code> is <code>NULL</code>, no trend is fitted. </p>
+<p>Alternatively, this pointer or <code><a class="el" href="#ac3d4543897b999856471e89d68dd6af8">ModelGeneVariancesBuffers::residual</a></code> may be set to <code>NULL</code>, in which case no trend is fitted. </p>
 
 </div>
 </div>
@@ -197,7 +196,7 @@ template&lt;typename Stat_ &gt; </div>
       </table>
 </div><div class="memdoc">
 <p>Vector of length equal to the number of genes, containing the residuals of the mean-variance trend for each gene.</p>
-<p>If this or <code><a class="el" href="#abbfb61ecb3c2aef9ef4a04efff3bc5c9">ModelGeneVariancesBuffers::fitted</a></code> is <code>NULL</code>, no trend is fitted. </p>
+<p>Alternatively, this pointer or <code><a class="el" href="#abbfb61ecb3c2aef9ef4a04efff3bc5c9">ModelGeneVariancesBuffers::fitted</a></code> may be set to <code>NULL</code>, in which case no trend is fitted. </p>
 
 </div>
 </div>

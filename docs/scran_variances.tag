@@ -21,9 +21,11 @@
     <path>scran_variances/</path>
     <filename>model__gene__variances_8hpp.html</filename>
     <includes id="fit__variance__trend_8hpp" name="fit_variance_trend.hpp" local="yes" import="no" module="no" objc="no">fit_variance_trend.hpp</includes>
+    <class kind="struct">scran_variances::ModelGeneVariancesOptionsBase</class>
     <class kind="struct">scran_variances::ModelGeneVariancesOptions</class>
     <class kind="struct">scran_variances::ModelGeneVariancesBuffers</class>
     <class kind="struct">scran_variances::ModelGeneVariancesResults</class>
+    <class kind="struct">scran_variances::ModelGeneVariancesBlockedOptions</class>
     <class kind="struct">scran_variances::ModelGeneVariancesBlockedBuffers</class>
     <class kind="struct">scran_variances::ModelGeneVariancesBlockedResults</class>
     <namespace>scran_variances</namespace>
@@ -180,6 +182,45 @@
     </member>
   </compound>
   <compound kind="struct">
+    <name>scran_variances::ModelGeneVariancesBlockedOptions</name>
+    <filename>structscran__variances_1_1ModelGeneVariancesBlockedOptions.html</filename>
+    <member kind="variable">
+      <type>ModelGeneVariancesOptionsBase</type>
+      <name>base</name>
+      <anchorfile>structscran__variances_1_1ModelGeneVariancesBlockedOptions.html</anchorfile>
+      <anchor>a87f7579c9ea3748c5fe5aa02c95f4a0c</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>BlockAveragePolicy</type>
+      <name>block_average_policy</name>
+      <anchorfile>structscran__variances_1_1ModelGeneVariancesBlockedOptions.html</anchorfile>
+      <anchor>a2dc83f1f3ec1535542a08700ed6aacfc</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>scran_blocks::WeightPolicy</type>
+      <name>block_weight_policy</name>
+      <anchorfile>structscran__variances_1_1ModelGeneVariancesBlockedOptions.html</anchorfile>
+      <anchor>af24b17690b9838271312025e37d566be</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>scran_blocks::VariableWeightParameters</type>
+      <name>variable_block_weight_parameters</name>
+      <anchorfile>structscran__variances_1_1ModelGeneVariancesBlockedOptions.html</anchorfile>
+      <anchor>a74e1d918e2b81997d4fc9242df1f9f5f</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>double</type>
+      <name>block_quantile</name>
+      <anchorfile>structscran__variances_1_1ModelGeneVariancesBlockedOptions.html</anchorfile>
+      <anchor>a15a097183069d6d3665e4f8fdb730854</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="struct">
     <name>scran_variances::ModelGeneVariancesBlockedResults</name>
     <filename>structscran__variances_1_1ModelGeneVariancesBlockedResults.html</filename>
     <templarg>typename Stat_</templarg>
@@ -235,52 +276,35 @@
     <name>scran_variances::ModelGeneVariancesOptions</name>
     <filename>structscran__variances_1_1ModelGeneVariancesOptions.html</filename>
     <member kind="variable">
+      <type>ModelGeneVariancesOptionsBase</type>
+      <name>base</name>
+      <anchorfile>structscran__variances_1_1ModelGeneVariancesOptions.html</anchorfile>
+      <anchor>a1a7767334a8316790ca27819ca2c9541</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="struct">
+    <name>scran_variances::ModelGeneVariancesOptionsBase</name>
+    <filename>structscran__variances_1_1ModelGeneVariancesOptionsBase.html</filename>
+    <member kind="variable">
       <type>bool</type>
       <name>trend</name>
-      <anchorfile>structscran__variances_1_1ModelGeneVariancesOptions.html</anchorfile>
-      <anchor>aad9cfc611c7013c9d75c075bf145d549</anchor>
+      <anchorfile>structscran__variances_1_1ModelGeneVariancesOptionsBase.html</anchorfile>
+      <anchor>a926ec321307122b381ca99442dfde1d3</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>FitVarianceTrendOptions</type>
       <name>fit_variance_trend_options</name>
-      <anchorfile>structscran__variances_1_1ModelGeneVariancesOptions.html</anchorfile>
-      <anchor>a2b6b4ecf7ad8a02a930d683382b0e926</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>BlockAveragePolicy</type>
-      <name>block_average_policy</name>
-      <anchorfile>structscran__variances_1_1ModelGeneVariancesOptions.html</anchorfile>
-      <anchor>aae7a01cbb0c6ffcb0131d11d0c699a7d</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>scran_blocks::WeightPolicy</type>
-      <name>block_weight_policy</name>
-      <anchorfile>structscran__variances_1_1ModelGeneVariancesOptions.html</anchorfile>
-      <anchor>adcc6c3a8d53c6c7b785dedc53f7ef962</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>scran_blocks::VariableWeightParameters</type>
-      <name>variable_block_weight_parameters</name>
-      <anchorfile>structscran__variances_1_1ModelGeneVariancesOptions.html</anchorfile>
-      <anchor>abe8aea0b4b820b47f52ed7c302d47db0</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>double</type>
-      <name>block_quantile</name>
-      <anchorfile>structscran__variances_1_1ModelGeneVariancesOptions.html</anchorfile>
-      <anchor>a432cca04ce2e5d5b0c897c2c70b5f326</anchor>
+      <anchorfile>structscran__variances_1_1ModelGeneVariancesOptionsBase.html</anchorfile>
+      <anchor>a1a58d838750ba39581a8ee556eb085ec</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>int</type>
       <name>num_threads</name>
-      <anchorfile>structscran__variances_1_1ModelGeneVariancesOptions.html</anchorfile>
-      <anchor>ac7673607b1436c8edde68a3df08519aa</anchor>
+      <anchorfile>structscran__variances_1_1ModelGeneVariancesOptionsBase.html</anchorfile>
+      <anchor>a88f5f5681b956be9836096c672fba2b4</anchor>
       <arglist></arglist>
     </member>
   </compound>
@@ -325,9 +349,11 @@
     <class kind="struct">scran_variances::FitVarianceTrendResults</class>
     <class kind="struct">scran_variances::FitVarianceTrendWorkspace</class>
     <class kind="struct">scran_variances::ModelGeneVariancesBlockedBuffers</class>
+    <class kind="struct">scran_variances::ModelGeneVariancesBlockedOptions</class>
     <class kind="struct">scran_variances::ModelGeneVariancesBlockedResults</class>
     <class kind="struct">scran_variances::ModelGeneVariancesBuffers</class>
     <class kind="struct">scran_variances::ModelGeneVariancesOptions</class>
+    <class kind="struct">scran_variances::ModelGeneVariancesOptionsBase</class>
     <class kind="struct">scran_variances::ModelGeneVariancesResults</class>
     <member kind="enumeration">
       <type></type>
@@ -392,15 +418,15 @@
       <type>void</type>
       <name>model_gene_variances_blocked</name>
       <anchorfile>namespacescran__variances.html</anchorfile>
-      <anchor>a69be496c7611cf88b0d5f116dfa27bfe</anchor>
-      <arglist>(const tatami::Matrix&lt; Value_, Index_ &gt; &amp;mat, const Block_ *const block, const Block_ num_blocks, const ModelGeneVariancesBlockedBuffers&lt; Stat_ &gt; &amp;buffers, const ModelGeneVariancesOptions &amp;options)</arglist>
+      <anchor>a91769f65c2cd93ff720e4cdad4e1e619</anchor>
+      <arglist>(const tatami::Matrix&lt; Value_, Index_ &gt; &amp;mat, const Block_ *const block, const Block_ num_blocks, const ModelGeneVariancesBlockedBuffers&lt; Stat_ &gt; &amp;buffers, const ModelGeneVariancesBlockedOptions &amp;options)</arglist>
     </member>
     <member kind="function">
       <type>ModelGeneVariancesBlockedResults&lt; Stat_ &gt;</type>
       <name>model_gene_variances_blocked</name>
       <anchorfile>namespacescran__variances.html</anchorfile>
-      <anchor>a3d498f7f4263fab9ce9c6afaa6dba020</anchor>
-      <arglist>(const tatami::Matrix&lt; Value_, Index_ &gt; &amp;mat, const Block_ *const block, const Block_ num_blocks, const ModelGeneVariancesOptions &amp;options)</arglist>
+      <anchor>a9d47fa27b113c863d3ae22a3707d9d50</anchor>
+      <arglist>(const tatami::Matrix&lt; Value_, Index_ &gt; &amp;mat, const Block_ *const block, const Block_ num_blocks, const ModelGeneVariancesBlockedOptions &amp;options)</arglist>
     </member>
   </compound>
   <compound kind="page">
