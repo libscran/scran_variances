@@ -121,11 +121,11 @@ Collaboration diagram for scran_variances::ModelGeneVariancesOptions:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
-<tr class="memitem:aad9cfc611c7013c9d75c075bf145d549" id="r_aad9cfc611c7013c9d75c075bf145d549"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aad9cfc611c7013c9d75c075bf145d549">trend</a></td></tr>
+<tr class="memitem:aad9cfc611c7013c9d75c075bf145d549" id="r_aad9cfc611c7013c9d75c075bf145d549"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aad9cfc611c7013c9d75c075bf145d549">trend</a> = true</td></tr>
 <tr class="separator:aad9cfc611c7013c9d75c075bf145d549"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2b6b4ecf7ad8a02a930d683382b0e926" id="r_a2b6b4ecf7ad8a02a930d683382b0e926"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structscran__variances_1_1FitVarianceTrendOptions.html">FitVarianceTrendOptions</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2b6b4ecf7ad8a02a930d683382b0e926">fit_variance_trend_options</a></td></tr>
 <tr class="separator:a2b6b4ecf7ad8a02a930d683382b0e926"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac7673607b1436c8edde68a3df08519aa" id="r_ac7673607b1436c8edde68a3df08519aa"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac7673607b1436c8edde68a3df08519aa">num_threads</a></td></tr>
+<tr class="memitem:ac7673607b1436c8edde68a3df08519aa" id="r_ac7673607b1436c8edde68a3df08519aa"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac7673607b1436c8edde68a3df08519aa">num_threads</a> = 1</td></tr>
 <tr class="separator:ac7673607b1436c8edde68a3df08519aa"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
@@ -138,12 +138,12 @@ Public Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">bool scran_variances::ModelGeneVariancesOptions::trend</td>
+          <td class="memname">bool scran_variances::ModelGeneVariancesOptions::trend = true</td>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Whether to fit a mean-variance trend. Defaults to <code>true</code>, but setting it to <code>false</code> can be occasionally desirable to disable the trend fitting if the trend is to be obtained from some other source, e.g., using a separate set of spike-in transcripts to estimate the technical component of each gene's variance.</p>
-<p>Ignored for the overloads that accept a pre-allocated <code><a class="el" href="structscran__variances_1_1ModelGeneVariancesBuffers.html" title="Buffers for model_gene_variances() and friends.">ModelGeneVariancesBuffers</a></code> object, in which case the choice to fit a trend is determined by whether the corresponding buffers have been allocated. </p>
+<p>Whether to fit a mean-variance trend. Setting it to <code>false</code> can be occasionally desirable to disable the trend fitting if the trend is to be obtained from some other source, e.g., using a separate set of spike-in transcripts to estimate the technical component of each gene's variance.</p>
+<p>Ignored for the overload that accepts a pre-allocated <code><a class="el" href="structscran__variances_1_1ModelGeneVariancesBuffers.html" title="Buffers for model_gene_variances() and friends.">ModelGeneVariancesBuffers</a></code> object, in which case the choice to fit a trend is determined by whether the corresponding buffers have been allocated. </p>
 
 </div>
 </div>
@@ -169,11 +169,11 @@ Public Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">int scran_variances::ModelGeneVariancesOptions::num_threads</td>
+          <td class="memname">int scran_variances::ModelGeneVariancesOptions::num_threads = 1</td>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Number of threads to use for the variance calculations and trend fitting. The parallelization scheme is defined by <code><a class="elRef" href="https://tatami-inc.github.io/tatami/namespacetatami.html#a9c3979c60e3d7e066be533f7ee3a2f97">tatami::parallelize()</a></code>. Defaults to 1. </p>
+<p>Number of threads to use for the variance calculations and trend fitting. The parallelization scheme is defined by <code><a class="elRef" href="https://tatami-inc.github.io/tatami/namespacetatami.html#a9c3979c60e3d7e066be533f7ee3a2f97">tatami::parallelize()</a></code>. </p>
 
 </div>
 </div>

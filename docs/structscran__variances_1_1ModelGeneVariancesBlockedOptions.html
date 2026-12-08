@@ -123,11 +123,11 @@ Collaboration diagram for scran_variances::ModelGeneVariancesBlockedOptions:</di
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
-<tr class="memitem:a5633cd734d4f9d460ecafb2a72284c85" id="r_a5633cd734d4f9d460ecafb2a72284c85"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5633cd734d4f9d460ecafb2a72284c85">trend</a></td></tr>
+<tr class="memitem:a5633cd734d4f9d460ecafb2a72284c85" id="r_a5633cd734d4f9d460ecafb2a72284c85"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5633cd734d4f9d460ecafb2a72284c85">trend</a> = true</td></tr>
 <tr class="separator:a5633cd734d4f9d460ecafb2a72284c85"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:accede09b9794090a9bd1d1373337b720" id="r_accede09b9794090a9bd1d1373337b720"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structscran__variances_1_1FitVarianceTrendOptions.html">FitVarianceTrendOptions</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#accede09b9794090a9bd1d1373337b720">fit_variance_trend_options</a></td></tr>
 <tr class="separator:accede09b9794090a9bd1d1373337b720"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab277bf3037f4bfe38ec45b0cc22e62dd" id="r_ab277bf3037f4bfe38ec45b0cc22e62dd"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab277bf3037f4bfe38ec45b0cc22e62dd">num_threads</a></td></tr>
+<tr class="memitem:ab277bf3037f4bfe38ec45b0cc22e62dd" id="r_ab277bf3037f4bfe38ec45b0cc22e62dd"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab277bf3037f4bfe38ec45b0cc22e62dd">num_threads</a> = 1</td></tr>
 <tr class="separator:ab277bf3037f4bfe38ec45b0cc22e62dd"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2dc83f1f3ec1535542a08700ed6aacfc" id="r_a2dc83f1f3ec1535542a08700ed6aacfc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacescran__variances.html#affb6ebee93bfa1a418f68e3265179feb">BlockAveragePolicy</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2dc83f1f3ec1535542a08700ed6aacfc">block_average_policy</a> = BlockAveragePolicy::MEAN</td></tr>
 <tr class="separator:a2dc83f1f3ec1535542a08700ed6aacfc"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -148,13 +148,12 @@ Public Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">bool scran_variances::ModelGeneVariancesBlockedOptions::trend</td>
+          <td class="memname">bool scran_variances::ModelGeneVariancesBlockedOptions::trend = true</td>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Whether to fit a mean-variance trend for each block, defaults to <code>true</code>.</p>
-<p>Ignored for the overloads that accept a pre-allocated <code><a class="el" href="structscran__variances_1_1ModelGeneVariancesBlockedBuffers.html" title="Buffers for model_gene_variances_blocked().">ModelGeneVariancesBlockedBuffers</a></code> object.</p>
-<p>See <code><a class="el" href="structscran__variances_1_1ModelGeneVariancesOptions.html#aad9cfc611c7013c9d75c075bf145d549">ModelGeneVariancesOptions::trend</a></code> for more information. </p>
+<p>Whether to fit a mean-variance trend for each block, as described for <code><a class="el" href="structscran__variances_1_1ModelGeneVariancesOptions.html#aad9cfc611c7013c9d75c075bf145d549">ModelGeneVariancesOptions::trend</a></code>.</p>
+<p>Ignored for the overloads that accept a pre-allocated <code><a class="el" href="structscran__variances_1_1ModelGeneVariancesBlockedBuffers.html" title="Buffers for model_gene_variances_blocked().">ModelGeneVariancesBlockedBuffers</a></code> object. </p>
 
 </div>
 </div>
@@ -180,11 +179,11 @@ Public Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">int scran_variances::ModelGeneVariancesBlockedOptions::num_threads</td>
+          <td class="memname">int scran_variances::ModelGeneVariancesBlockedOptions::num_threads = 1</td>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Number of threads to use when processing each block, defaults to 1. See <code><a class="el" href="structscran__variances_1_1ModelGeneVariancesOptions.html#ac7673607b1436c8edde68a3df08519aa">ModelGeneVariancesOptions::num_threads</a></code> for more information. </p>
+<p>Number of threads to use when processing each block, as described for <code><a class="el" href="structscran__variances_1_1ModelGeneVariancesOptions.html#ac7673607b1436c8edde68a3df08519aa">ModelGeneVariancesOptions::num_threads</a></code>. </p>
 
 </div>
 </div>
