@@ -21,7 +21,6 @@
     <path>scran_variances/</path>
     <filename>model__gene__variances_8hpp.html</filename>
     <includes id="fit__variance__trend_8hpp" name="fit_variance_trend.hpp" local="yes" import="no" module="no" objc="no">fit_variance_trend.hpp</includes>
-    <class kind="struct">scran_variances::ModelGeneVariancesOptionsBase</class>
     <class kind="struct">scran_variances::ModelGeneVariancesOptions</class>
     <class kind="struct">scran_variances::ModelGeneVariancesBuffers</class>
     <class kind="struct">scran_variances::ModelGeneVariancesResults</class>
@@ -185,10 +184,24 @@
     <name>scran_variances::ModelGeneVariancesBlockedOptions</name>
     <filename>structscran__variances_1_1ModelGeneVariancesBlockedOptions.html</filename>
     <member kind="variable">
-      <type>ModelGeneVariancesOptionsBase</type>
-      <name>base</name>
+      <type>bool</type>
+      <name>trend</name>
       <anchorfile>structscran__variances_1_1ModelGeneVariancesBlockedOptions.html</anchorfile>
-      <anchor>a87f7579c9ea3748c5fe5aa02c95f4a0c</anchor>
+      <anchor>a5633cd734d4f9d460ecafb2a72284c85</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>FitVarianceTrendOptions</type>
+      <name>fit_variance_trend_options</name>
+      <anchorfile>structscran__variances_1_1ModelGeneVariancesBlockedOptions.html</anchorfile>
+      <anchor>accede09b9794090a9bd1d1373337b720</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>int</type>
+      <name>num_threads</name>
+      <anchorfile>structscran__variances_1_1ModelGeneVariancesBlockedOptions.html</anchorfile>
+      <anchor>ab277bf3037f4bfe38ec45b0cc22e62dd</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
@@ -276,35 +289,24 @@
     <name>scran_variances::ModelGeneVariancesOptions</name>
     <filename>structscran__variances_1_1ModelGeneVariancesOptions.html</filename>
     <member kind="variable">
-      <type>ModelGeneVariancesOptionsBase</type>
-      <name>base</name>
-      <anchorfile>structscran__variances_1_1ModelGeneVariancesOptions.html</anchorfile>
-      <anchor>a1a7767334a8316790ca27819ca2c9541</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="struct">
-    <name>scran_variances::ModelGeneVariancesOptionsBase</name>
-    <filename>structscran__variances_1_1ModelGeneVariancesOptionsBase.html</filename>
-    <member kind="variable">
       <type>bool</type>
       <name>trend</name>
-      <anchorfile>structscran__variances_1_1ModelGeneVariancesOptionsBase.html</anchorfile>
-      <anchor>a926ec321307122b381ca99442dfde1d3</anchor>
+      <anchorfile>structscran__variances_1_1ModelGeneVariancesOptions.html</anchorfile>
+      <anchor>aad9cfc611c7013c9d75c075bf145d549</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>FitVarianceTrendOptions</type>
       <name>fit_variance_trend_options</name>
-      <anchorfile>structscran__variances_1_1ModelGeneVariancesOptionsBase.html</anchorfile>
-      <anchor>a1a58d838750ba39581a8ee556eb085ec</anchor>
+      <anchorfile>structscran__variances_1_1ModelGeneVariancesOptions.html</anchorfile>
+      <anchor>a2b6b4ecf7ad8a02a930d683382b0e926</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>int</type>
       <name>num_threads</name>
-      <anchorfile>structscran__variances_1_1ModelGeneVariancesOptionsBase.html</anchorfile>
-      <anchor>a88f5f5681b956be9836096c672fba2b4</anchor>
+      <anchorfile>structscran__variances_1_1ModelGeneVariancesOptions.html</anchorfile>
+      <anchor>ac7673607b1436c8edde68a3df08519aa</anchor>
       <arglist></arglist>
     </member>
   </compound>
@@ -353,7 +355,6 @@
     <class kind="struct">scran_variances::ModelGeneVariancesBlockedResults</class>
     <class kind="struct">scran_variances::ModelGeneVariancesBuffers</class>
     <class kind="struct">scran_variances::ModelGeneVariancesOptions</class>
-    <class kind="struct">scran_variances::ModelGeneVariancesOptionsBase</class>
     <class kind="struct">scran_variances::ModelGeneVariancesResults</class>
     <member kind="enumeration">
       <type></type>

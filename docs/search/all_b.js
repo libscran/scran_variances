@@ -30,10 +30,9 @@ var searchData=
   ['modelgenevariancesblockedresults_27',['ModelGeneVariancesBlockedResults',['../structscran__variances_1_1ModelGeneVariancesBlockedResults.html',1,'scran_variances']]],
   ['modelgenevariancesbuffers_28',['ModelGeneVariancesBuffers',['../structscran__variances_1_1ModelGeneVariancesBuffers.html',1,'scran_variances']]],
   ['modelgenevariancesoptions_29',['ModelGeneVariancesOptions',['../structscran__variances_1_1ModelGeneVariancesOptions.html',1,'scran_variances']]],
-  ['modelgenevariancesoptionsbase_30',['ModelGeneVariancesOptionsBase',['../structscran__variances_1_1ModelGeneVariancesOptionsBase.html',1,'scran_variances']]],
-  ['modelgenevariancesresults_31',['ModelGeneVariancesResults',['../structscran__variances_1_1ModelGeneVariancesResults.html',1,'scran_variances']]],
-  ['myopicdenseextractor_32',['MyopicDenseExtractor',['https://tatami-inc.github.io/tatami/classtatami_1_1MyopicDenseExtractor.html',1,'tatami']]],
-  ['myopicdensewrapper_33',['MyopicDenseWrapper',['https://tatami-inc.github.io/tatami/classtatami_1_1MyopicDenseWrapper.html',1,'tatami']]],
-  ['myopicsparseextractor_34',['MyopicSparseExtractor',['https://tatami-inc.github.io/tatami/classtatami_1_1MyopicSparseExtractor.html',1,'tatami']]],
-  ['myopicsparsewrapper_35',['MyopicSparseWrapper',['https://tatami-inc.github.io/tatami/classtatami_1_1MyopicSparseWrapper.html',1,'tatami']]]
+  ['modelgenevariancesresults_30',['ModelGeneVariancesResults',['../structscran__variances_1_1ModelGeneVariancesResults.html',1,'scran_variances']]],
+  ['myopicdenseextractor_31',['MyopicDenseExtractor',['https://tatami-inc.github.io/tatami/classtatami_1_1MyopicDenseExtractor.html',1,'tatami']]],
+  ['myopicdensewrapper_32',['MyopicDenseWrapper',['https://tatami-inc.github.io/tatami/classtatami_1_1MyopicDenseWrapper.html',1,'tatami']]],
+  ['myopicsparseextractor_33',['MyopicSparseExtractor',['https://tatami-inc.github.io/tatami/classtatami_1_1MyopicSparseExtractor.html',1,'tatami']]],
+  ['myopicsparsewrapper_34',['MyopicSparseWrapper',['https://tatami-inc.github.io/tatami/classtatami_1_1MyopicSparseWrapper.html',1,'tatami']]]
 ];

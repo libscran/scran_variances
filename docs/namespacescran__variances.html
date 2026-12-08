@@ -133,9 +133,6 @@ Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structscran__variances_1_1ModelGeneVariancesOptions.html">ModelGeneVariancesOptions</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Options for <code><a class="el" href="#a157900d8d7e9a6de5bdcba49cc6b5369">model_gene_variances()</a></code>.  <a href="structscran__variances_1_1ModelGeneVariancesOptions.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structscran__variances_1_1ModelGeneVariancesOptionsBase.html">ModelGeneVariancesOptionsBase</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Common options for <code><a class="el" href="#a157900d8d7e9a6de5bdcba49cc6b5369">model_gene_variances()</a></code> and <code><a class="el" href="#a91769f65c2cd93ff720e4cdad4e1e619">model_gene_variances_blocked()</a></code>.  <a href="structscran__variances_1_1ModelGeneVariancesOptionsBase.html#details">More...</a><br /></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structscran__variances_1_1ModelGeneVariancesResults.html">ModelGeneVariancesResults</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Results of <code><a class="el" href="#a157900d8d7e9a6de5bdcba49cc6b5369">model_gene_variances()</a></code>.  <a href="structscran__variances_1_1ModelGeneVariancesResults.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -509,7 +506,7 @@ template&lt;typename Value_ , typename Index_ , typename Stat_ &gt; </div>
   <table class="params">
     <tr><td class="paramname">mat</td><td>Matrix of expression values, typically after normalization and log-transformation. Rows should be genes while columns should be cells. </td></tr>
     <tr><td class="paramname">buffers</td><td>Collection of buffers in which to store the computed statistics. </td></tr>
-    <tr><td class="paramname">options</td><td>Further options. Note that the value of <code>options.base.trend</code> is ignored, see <code><a class="el" href="structscran__variances_1_1ModelGeneVariancesOptionsBase.html#a926ec321307122b381ca99442dfde1d3">ModelGeneVariancesOptionsBase::trend</a></code> for details. </td></tr>
+    <tr><td class="paramname">options</td><td>Further options. Note that the value of <code>options.trend</code> is ignored, see <code>ModelGeneVariancesOptionsBase::trend</code> for details. </td></tr>
   </table>
   </dd>
 </dl>
@@ -608,7 +605,7 @@ template&lt;typename Value_ , typename Index_ , typename Block_ , typename Stat_
     <tr><td class="paramdir">[in]</td><td class="paramname">block</td><td>Pointer to an array of length equal to the number of cells. Each entry should be a 0-based block identifier in \([0, B)\) where \(B\) is the total number of blocks. </td></tr>
     <tr><td class="paramdir"></td><td class="paramname">num_blocks</td><td>Total number of blocks, a.k.a., \(B\). </td></tr>
     <tr><td class="paramdir">[out]</td><td class="paramname">buffers</td><td>Collection of pointers of arrays in which to store the output statistics. The length of <code><a class="el" href="structscran__variances_1_1ModelGeneVariancesBlockedBuffers.html#a6d216ca738c5f1171c24a1fa5643639c">ModelGeneVariancesBlockedBuffers::per_block</a></code> should be equal to the number of blocks. </td></tr>
-    <tr><td class="paramdir"></td><td class="paramname">options</td><td>Further options. Note that the value of <code>options.base.trend</code> is ignored, see <code><a class="el" href="structscran__variances_1_1ModelGeneVariancesOptionsBase.html#a926ec321307122b381ca99442dfde1d3">ModelGeneVariancesOptionsBase::trend</a></code> for details. </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">options</td><td>Further options. Note that the value of <code>options.trend</code> is ignored, see <code>ModelGeneVariancesOptionsBase::trend</code> for details. </td></tr>
   </table>
   </dd>
 </dl>

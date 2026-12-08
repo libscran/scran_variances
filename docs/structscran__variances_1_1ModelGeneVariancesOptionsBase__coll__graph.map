@@ -1,5 +1,0 @@
-<map id="scran_variances::ModelGeneVariancesOptionsBase" name="scran_variances::ModelGeneVariancesOptionsBase">
-<area shape="rect" id="Node000001" title="Common options for model_gene_variances() and model_gene_variances_blocked()." alt="" coords="5,124,194,165"/>
-<area shape="rect" id="Node000002" href="$structscran__variances_1_1FitVarianceTrendOptions.html" title="Options for fit_variance_trend()." alt="" coords="5,5,194,46"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="102,61,102,123,97,123,97,61"/>
-</map>
