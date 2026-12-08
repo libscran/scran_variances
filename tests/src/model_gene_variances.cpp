@@ -103,7 +103,7 @@ TEST_P(ModelGeneVariancesTest, Blocked) {
         blocks[i] = i % nblocks;
     }
 
-    scran_variances::ModelGeneVariancesOptions opt;
+    scran_variances::ModelGeneVariancesBlockedOptions opt;
     opt.block_average_policy = scran_variances::BlockAveragePolicy::NONE;
     auto ref = scran_variances::model_gene_variances_blocked(*dense_row, blocks.data(), nblocks, opt);
     EXPECT_TRUE(ref.average.mean.empty());
@@ -153,7 +153,7 @@ TEST_P(ModelGeneVariancesTest, BlockedMean) {
         blocks[i] = i % nblocks;
     }
 
-    scran_variances::ModelGeneVariancesOptions opt;
+    scran_variances::ModelGeneVariancesBlockedOptions opt;
     opt.block_average_policy = scran_variances::BlockAveragePolicy::MEAN;
 
     // Checking averages with equiweighting.
@@ -250,7 +250,7 @@ TEST_P(ModelGeneVariancesTest, BlockedMedian) {
         blocks[i] = i % nblocks;
     }
 
-    scran_variances::ModelGeneVariancesOptions opt;
+    scran_variances::ModelGeneVariancesBlockedOptions opt;
     opt.block_average_policy = scran_variances::BlockAveragePolicy::QUANTILE;
     auto ares = scran_variances::model_gene_variances_blocked(*dense_row, blocks.data(), nblocks, opt);
 
@@ -332,7 +332,7 @@ TEST_P(ModelGeneVariancesNearEmptyBlockTest, Mean) {
 
     auto mat = std::make_shared<tatami::DenseMatrix<double, int, decltype(vec)> >(nr, nc, vec, rowmajor);
 
-    scran_variances::ModelGeneVariancesOptions opt;
+    scran_variances::ModelGeneVariancesBlockedOptions opt;
     opt.block_weight_policy = scran_blocks::WeightPolicy::SIZE;
     opt.num_threads = nthreads;
 
@@ -373,7 +373,7 @@ TEST_P(ModelGeneVariancesNearEmptyBlockTest, Median) {
 
     auto mat = std::make_shared<tatami::DenseMatrix<double, int, decltype(vec)> >(nr, nc, vec, rowmajor);
 
-    scran_variances::ModelGeneVariancesOptions opt;
+    scran_variances::ModelGeneVariancesBlockedOptions opt;
     opt.block_average_policy = scran_variances::BlockAveragePolicy::QUANTILE;
     opt.num_threads = nthreads;
     auto res = scran_variances::model_gene_variances_blocked(*mat, blocks.data(), 5, opt);
@@ -447,12 +447,18 @@ TEST(ModelGeneVariances, NullAverages) {
     buffers.average.fitted = NULL;
     buffers.average.residual = NULL;
 
-    scran_variances::ModelGeneVariancesOptions opt;
+    scran_variances::ModelGeneVariancesBlockedOptions opt;
     opt.block_average_policy = scran_variances::BlockAveragePolicy::MEAN;
     scran_variances::model_gene_variances_blocked(mat, blocks.data(), 3, buffers, opt);
+    for (decltype(nblocks) b = 0; b < nblocks; ++b) {
+        EXPECT_TRUE(has_no_nan(output.per_block[b].mean));
+        EXPECT_TRUE(has_no_nan(output.per_block[b].variance));
+        EXPECT_TRUE(has_no_nan(output.per_block[b].fitted));
+        EXPECT_TRUE(has_no_nan(output.per_block[b].residual));
+    }
+
     opt.block_average_policy = scran_variances::BlockAveragePolicy::QUANTILE;
     scran_variances::model_gene_variances_blocked(mat, blocks.data(), 3, buffers, opt);
-
     for (decltype(nblocks) b = 0; b < nblocks; ++b) {
         EXPECT_TRUE(has_no_nan(output.per_block[b].mean));
         EXPECT_TRUE(has_no_nan(output.per_block[b].variance));
@@ -489,7 +495,7 @@ TEST(ModelGeneVariances, NoTrend) {
 
     // Check blocked as well.
     {
-        scran_variances::ModelGeneVariancesOptions opt;
+        scran_variances::ModelGeneVariancesBlockedOptions opt;
         auto ref = scran_variances::model_gene_variances_blocked(mat, block.data(), 2, opt);
 
         opt.trend = false;
@@ -577,7 +583,7 @@ TEST_P(ModelGeneVariancesEmptyTest, Blocked) {
     const auto nthreads = std::get<0>(param);
     const auto rowmajor = std::get<1>(param);
 
-    scran_variances::ModelGeneVariancesOptions opt;
+    scran_variances::ModelGeneVariancesBlockedOptions opt;
     opt.num_threads = nthreads;
 
     tatami::DenseMatrix<double, int, std::vector<double> > mat(10, 0, std::vector<double>(), rowmajor);

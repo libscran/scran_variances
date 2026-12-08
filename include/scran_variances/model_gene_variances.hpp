@@ -25,76 +25,51 @@
 namespace scran_variances {
 
 /**
- * Policy for averaging statistics across blocks.
- *
- * - `MEAN`: weighted mean, where weights are computed using `scran_blocks::compute_weights()`.
- * - `QUANTILE`: quantile, defaulting to 50%, a.k.a., the median.
- * - `NONE`: do not report any inter-block average. 
+ * @cond
  */
-enum class BlockAveragePolicy : unsigned char { MEAN, QUANTILE, NONE };
+// Ensure we use the same default values in both the blocked and unblocked options.
+template<class Options_>
+void enforce_common_options([[maybe_unused]] Options_& opt) {
+    assert(opt.trend);
+    assert(opt.num_threads == 1);
+}
+/**
+ * @endcond
+ */
 
 /**
- * @brief Options for `model_gene_variances()` and friends.
+ * @brief Options for `model_gene_variances()`.
  */
 struct ModelGeneVariancesOptions {
     /**
-     * Whether to fit a mean-variance trend.
-     * It can be occasionally desirable to disable the trend fitting if the trend is to be obtained from some other source,
-     * e.g., using a separate set of spike-in transcripts to estimate the technical component of each gene's variance.
-     */
-    bool trend = true;
-
-    /**
-     * Options for fitting the mean-variance trend.
-     * Ignored if `ModelGeneVariancesOptions::trend = false`.
-     */
-    FitVarianceTrendOptions fit_variance_trend_options;
-
-    /**
-     * Policy to use for averaging statistics across blocks.
-     * Only relevant to `model_gene_variances_blocked()`.
-     * Ignored for overloads accepting `ModelGeneVariancesBlockedBuffers` where all entries in `average` are `NULL`.
-     */
-    BlockAveragePolicy block_average_policy = BlockAveragePolicy::MEAN;
-
-    /**
-     * Policy for weighting the contribution from each block when computing the mean for each statistic.
-     * Only relevant to `model_gene_variances_blocked()` when `ModelGeneVariancesOptions::average_policy = BlockAveragePolicy::MEAN`. 
-     *
-     * By default, we define equal weights for blocks beyond a certain size (see `ModelGeneVariancesOptions::variable_block_weight_parameters`).
-     * For smaller blocks, the weight is linearly proportional to its size to avoid putting too much confidence in estimates from very small blocks.
-     *
-     * Other options include `scran_blocks::WeightPolicy::EQUAL`, where all blocks are equally weighted regardless of size;
-     * and `scran_blocks::WeightPolicy::NONE`, where the contribution of each block is proportional to its size.
-     */
-    scran_blocks::WeightPolicy block_weight_policy = scran_blocks::WeightPolicy::VARIABLE;
-
-    /**
-     * Parameters for the variable block weights, including the threshold at which blocks are considered to be large enough to have equal weight.
-     * Only relevant to `model_gene_variances_blocked()` when `ModelGeneVariancesOptions::average_policy = BlockAveragePolicy::MEAN`
-     * and `ModelGeneVariancesOptions::block_weight_policy = scran_blocks::WeightPolicy::VARIABLE`.
-     */
-    scran_blocks::VariableWeightParameters variable_block_weight_parameters; 
-
-    /**
      * @cond
      */
-    // Back-compatibility only.
-    bool compute_average = true;
+    ModelGeneVariancesOptions() {
+        enforce_common_options(*this);
+    }
     /**
      * @endcond
      */
 
     /**
-     * Quantile to use as an "average" statistic across blocks.
-     * Only relevant to `model_gene_variances_blocked()` when `ModelGeneVariancesOptions::average_policy = BlockAveragePolicy::QUANTILE`. 
-     * Defaults to 0.5, a.k.a., the median.
+     * Whether to fit a mean-variance trend.
+     * Setting it to `false` can be occasionally desirable to disable the trend fitting if the trend is to be obtained from some other source,
+     * e.g., using a separate set of spike-in transcripts to estimate the technical component of each gene's variance.
+     *
+     * Ignored for the overload that accepts a pre-allocated `ModelGeneVariancesBuffers` object,
+     * in which case the choice to fit a trend is determined by whether the corresponding buffers have been allocated.
      */
-    double block_quantile = 0.5;
+    bool trend = true;
 
     /**
-     * Number of threads to use for the variance calculations and trend fitting. 
-     * The parallelization scheme is defined by `tatami::parallelize()`. 
+     * Options for fitting the mean-variance trend.
+     * Ignored if no trend is fitted, e.g., `ModelGeneVariancesOptions::trend = false` or no buffers are allocated.
+     */
+    FitVarianceTrendOptions fit_variance_trend_options;
+
+    /**
+     * Number of threads to use for the variance calculations and trend fitting.
+     * The parallelization scheme is defined by `tatami::parallelize()`.
      */
     int num_threads = 1;
 };
@@ -102,10 +77,6 @@ struct ModelGeneVariancesOptions {
 /**
  * @brief Buffers for `model_gene_variances()` and friends.
  * @tparam Stat_ Floating-point type of the output statistics.
- *
- * In general, the pointers in this class should _not_ be set to `NULL`.
- * The only exception is for instances of this class that are used as `ModelGeneVariancesBlockedBuffers::average`,
- * where setting the pointer to `NULL` will omit calculation of the corresponding average statistic.
  */
 template<typename Stat_>
 struct ModelGeneVariancesBuffers {
@@ -122,14 +93,14 @@ struct ModelGeneVariancesBuffers {
     /**
      * Pointer to an array of length equal to the number of genes, containing the fitted value of the mean-variance trend for each gene.
      *
-     * If this or `ModelGeneVariancesBuffers::residual` is `NULL`, no trend is fitted.
+     * Alternatively, this pointer or `ModelGeneVariancesBuffers::residual` may be set to `NULL`, in which case no trend is fitted.
      */
     Stat_* fitted;
 
     /**
      * Vector of length equal to the number of genes, containing the residuals of the mean-variance trend for each gene.
      *
-     * If this or `ModelGeneVariancesBuffers::fitted` is `NULL`, no trend is fitted.
+     * Alternatively, this pointer or `ModelGeneVariancesBuffers::fitted` may be set to `NULL`, in which case no trend is fitted.
      */
     Stat_* residual;
 };
@@ -150,6 +121,7 @@ struct ModelGeneVariancesBuffers {
  * Rows should be genes while columns should be cells.
  * @param buffers Collection of buffers in which to store the computed statistics.
  * @param options Further options.
+ * Note that the value of `options.trend` is ignored, see `ModelGeneVariancesOptionsBase::trend` for details.
  */
 template<typename Value_, typename Index_, typename Stat_> 
 void model_gene_variances(
@@ -180,6 +152,8 @@ void model_gene_variances(
     }
 }
 
+/****************************************************/
+
 /**
  * @brief Results of `model_gene_variances()`. 
  * @tparam Stat_ Floating-point type of the output statistics.
@@ -191,7 +165,8 @@ struct ModelGeneVariancesResults {
      */
     ModelGeneVariancesResults() = default;
 
-    ModelGeneVariancesResults(const std::size_t ngenes, const bool trend) :
+    template<typename Index_>
+    ModelGeneVariancesResults(const Index_ ngenes, const bool trend) :
         mean(sanisizer::cast<I<decltype(mean.size())> >(ngenes)
 #ifdef SCRAN_VARIANCES_TEST_INIT
             , SCRAN_VARIANCES_TEST_INIT
@@ -230,14 +205,14 @@ struct ModelGeneVariancesResults {
     /**
      * Vector of length equal to the number of genes, containing the fitted value of the mean-variance trend for each gene.
      *
-     * This will be empty if `ModelGeneVariancesOptions::trend = false`.
+     * This will be empty if `ModelGeneVariancesOptionsBase::trend = false`.
      */
     std::vector<Stat_> fitted;
 
     /**
      * Vector of length equal to the number of genes, containing the residuals of the mean-variance trend for each gene.
      *
-     * This will be empty if `ModelGeneVariancesOptions::trend = false`.
+     * This will be empty if `ModelGeneVariancesOptionsBase::trend = false`.
      */
     std::vector<Stat_> residual;
 };
@@ -257,7 +232,7 @@ struct ModelGeneVariancesResults {
  */
 template<typename Stat_ = double, typename Value_, typename Index_>
 ModelGeneVariancesResults<Stat_> model_gene_variances(const tatami::Matrix<Value_, Index_>& mat, const ModelGeneVariancesOptions& options) {
-    ModelGeneVariancesResults<Stat_> output(mat.nrow(), options.trend); // cast is safe, as any tatami Index_ can always fit into a size_t.
+    ModelGeneVariancesResults<Stat_> output(mat.nrow(), options.trend);
 
     ModelGeneVariancesBuffers<Stat_> buffers;
     buffers.mean = output.mean.data();
@@ -275,6 +250,82 @@ ModelGeneVariancesResults<Stat_> model_gene_variances(const tatami::Matrix<Value
     return output;
 }
 
+/****************************************************/
+
+/**
+ * Policy for averaging statistics across blocks.
+ *
+ * - `MEAN`: weighted mean, where weights are computed using `scran_blocks::compute_weights()`.
+ * - `QUANTILE`: quantile, defaulting to 50%, a.k.a., the median.
+ * - `NONE`: do not report any inter-block average. 
+ */
+enum class BlockAveragePolicy : unsigned char { MEAN, QUANTILE, NONE };
+
+/**
+ * @brief Options for `model_gene_variances_blocked()`. 
+ */
+struct ModelGeneVariancesBlockedOptions {
+    /**
+     * @cond
+     */
+    ModelGeneVariancesBlockedOptions() {
+        enforce_common_options(*this);
+    }
+    /**
+     * @endcond
+     */
+
+    /**
+     * Whether to fit a mean-variance trend for each block, as described for `ModelGeneVariancesOptions::trend`. 
+     *
+     * Ignored for the overloads that accept a pre-allocated `ModelGeneVariancesBlockedBuffers` object.
+     */
+    bool trend = true;
+
+    /**
+     * Options for fitting the mean-variance trend.
+     * Ignored if no trend is fitted, e.g., `ModelGeneVariancesBlockedOptions::trend = false` or no buffers are allocated.
+     */
+    FitVarianceTrendOptions fit_variance_trend_options;
+
+    /**
+     * Number of threads to use when processing each block, as described for `ModelGeneVariancesOptions::num_threads`. 
+     */
+    int num_threads = 1;
+
+    /**
+     * Policy to use for averaging statistics across blocks.
+     * Ignored for overloads accepting `ModelGeneVariancesBlockedBuffers` where all entries in `average` are `NULL`.
+     */
+    BlockAveragePolicy block_average_policy = BlockAveragePolicy::MEAN;
+
+    /**
+     * Policy for weighting the contribution from each block when computing the mean for each statistic.
+     * Only relevant when `ModelGeneVariancesBlockedOptions::average_policy = BlockAveragePolicy::MEAN`. 
+     *
+     * By default, we define equal weights for blocks beyond a certain size (see `ModelGeneVariancesBlockedOptions::variable_block_weight_parameters`).
+     * For smaller blocks, the weight is linearly proportional to its size to avoid putting too much confidence in estimates from very small blocks.
+     *
+     * Other options include `scran_blocks::WeightPolicy::EQUAL`, where all blocks are equally weighted regardless of size;
+     * and `scran_blocks::WeightPolicy::NONE`, where the contribution of each block is proportional to its size.
+     */
+    scran_blocks::WeightPolicy block_weight_policy = scran_blocks::WeightPolicy::VARIABLE;
+
+    /**
+     * Parameters for the variable block weights, including the threshold at which blocks are considered to be large enough to have equal weight.
+     * Only relevant when `ModelGeneVariancesBlockedOptions::average_policy = BlockAveragePolicy::MEAN`
+     * and `ModelGeneVariancesBlockedOptions::block_weight_policy = scran_blocks::WeightPolicy::VARIABLE`.
+     */
+    scran_blocks::VariableWeightParameters variable_block_weight_parameters; 
+
+    /**
+     * Quantile to use as an "average" statistic across blocks.
+     * Only relevant when `ModelGeneVariancesBlockedOptions::average_policy = BlockAveragePolicy::QUANTILE`. 
+     * Defaults to 0.5, a.k.a., the median.
+     */
+    double block_quantile = 0.5;
+};
+
 /**
  * @brief Buffers for `model_gene_variances_blocked()`.
  * @tparam Stat_ Floating-point type of the output statistics.
@@ -284,6 +335,9 @@ struct ModelGeneVariancesBlockedBuffers {
     /**
      * Vector of length equal to the number of blocks,
      * where each entry contains the buffers to store the variance modelling results for a single block.
+     *
+     * For any number of entries of `per_block`, the `fitted` and/or `residual` pointers may be set to `NULL`,
+     * in which case no trend will be fitted in the corresponding blocks.
      */
     std::vector<ModelGeneVariancesBuffers<Stat_> > per_block;
 
@@ -299,50 +353,15 @@ struct ModelGeneVariancesBlockedBuffers {
     ModelGeneVariancesBuffers<Stat_> average;
 };
 
-/**
- * @brief Results of `model_gene_variances_blocked()`.
- * @tparam Stat_ Floating-point type of the output statistics.
- */
-template<typename Stat_>
-struct ModelGeneVariancesBlockedResults {
-    /**
-     * @cond
-     */
-    ModelGeneVariancesBlockedResults() = default;
-
-    ModelGeneVariancesBlockedResults(const std::size_t ngenes, const std::size_t nblocks, const bool do_average, const bool do_trend) :
-        average(do_average ? ngenes : 0, do_trend)
-    {
-        per_block.reserve(nblocks);
-        for (I<decltype(nblocks)> b = 0; b < nblocks; ++b) {
-            per_block.emplace_back(ngenes, do_trend);
-        }
-    }
-    /**
-     * @endcond
-     */
-
-    /**
-     * Vector of length equal to the number of blocks, where each entry contains the variance modelling results for a single block.
-     */
-    std::vector<ModelGeneVariancesResults<Stat_> > per_block;
-
-    /**
-     * Average across blocks for all statistics in `per_block`.
-     * This is only populated if `ModelGeneVariancesOptions::average_policy` is not `BlockAveragePolicy::NONE`.
-     */
-    ModelGeneVariancesResults<Stat_> average;
-};
-
 /** 
  * Model the per-feature variances from a log-expression matrix with blocking.
  * The mean and variance of each gene is computed separately for all cells in each block,
  * and a separate trend is fitted to each block to obtain residuals (see `model_gene_variances()`).
  * This ensures that sample and batch effects do not confound the variance estimates.
  *
- * We also compute the average of each statistic across blocks, using the policy described in `ModelGeneVariancesOptions::average_policy`.
+ * We also compute the average of each statistic across blocks, using the policy described in `ModelGeneVariancesBlockedOptions::average_policy`.
  * This is either a quantile (i.e., median, by default) or weighted mean of values for each gene.
- * Weights are determined by `ModelGeneVariancesOptions::block_weight_policy` and are based on the size of each block.
+ * Weights are determined by `ModelGeneVariancesBlockedOptions::block_weight_policy` and are based on the size of each block.
  * The average residual is particularly useful for feature selection with `choose_highly_variable_genes()`.
  *
  * @tparam Value_ Data type of the matrix.
@@ -356,8 +375,9 @@ struct ModelGeneVariancesBlockedResults {
  * Each entry should be a 0-based block identifier in \f$[0, B)\f$ where \f$B\f$ is the total number of blocks.
  * @param num_blocks Total number of blocks, a.k.a., \f$B\f$.
  * @param[out] buffers Collection of pointers of arrays in which to store the output statistics.
- * The length of `ModelGeneVariancesBlockedResults::per_block` should be equal to the number of blocks.
+ * The length of `ModelGeneVariancesBlockedBuffers::per_block` should be equal to the number of blocks.
  * @param options Further options.
+ * Note that the value of `options.trend` is ignored, see `ModelGeneVariancesOptionsBase::trend` for details.
  */
 template<typename Value_, typename Index_, typename Block_, typename Stat_>
 void model_gene_variances_blocked(
@@ -365,7 +385,7 @@ void model_gene_variances_blocked(
     const Block_* const block, 
     const Block_ num_blocks,
     const ModelGeneVariancesBlockedBuffers<Stat_>& buffers,
-    const ModelGeneVariancesOptions& options
+    const ModelGeneVariancesBlockedOptions& options
 ) {
     if (!sanisizer::is_equal(num_blocks, buffers.per_block.size())) {
         throw std::runtime_error("length of 'buffers.per_block' is not equal to 'num_blocks'");
@@ -471,6 +491,44 @@ void model_gene_variances_blocked(
     }
 }
 
+/****************************************************/
+
+/**
+ * @brief Results of `model_gene_variances_blocked()`.
+ * @tparam Stat_ Floating-point type of the output statistics.
+ */
+template<typename Stat_>
+struct ModelGeneVariancesBlockedResults {
+    /**
+     * @cond
+     */
+    ModelGeneVariancesBlockedResults() = default;
+
+    template<typename Index_, typename Block_>
+    ModelGeneVariancesBlockedResults(const Index_ ngenes, const Block_ nblocks, const bool do_average, const bool do_trend) :
+        average(do_average ? ngenes : 0, do_trend)
+    {
+        per_block.reserve(nblocks);
+        for (I<decltype(nblocks)> b = 0; b < nblocks; ++b) {
+            per_block.emplace_back(ngenes, do_trend);
+        }
+    }
+    /**
+     * @endcond
+     */
+
+    /**
+     * Vector of length equal to the number of blocks, where each entry contains the variance modelling results for a single block.
+     */
+    std::vector<ModelGeneVariancesResults<Stat_> > per_block;
+
+    /**
+     * Average across blocks for all statistics in `per_block`.
+     * This is only populated if `ModelGeneVariancesBlockedOptions::average_policy` is not `BlockAveragePolicy::NONE`.
+     */
+    ModelGeneVariancesResults<Stat_> average;
+};
+
 /** 
  * Overload of `model_gene_variances_blocked()` that allocates space for the output statistics.
  *
@@ -486,22 +544,17 @@ void model_gene_variances_blocked(
  * @param options Further options.
  *
  * @return Results of the variance modelling in each block.
- * An average for each statistic is also computed if `ModelGeneVariancesOptions::average_policy` is not `BlockAveragePolicy::NONE`.
+ * An average for each statistic is also computed if `ModelGeneVariancesBlockedOptions::average_policy` is not `BlockAveragePolicy::NONE`.
  */
 template<typename Stat_ = double, typename Value_, typename Index_, typename Block_>
 ModelGeneVariancesBlockedResults<Stat_> model_gene_variances_blocked(
     const tatami::Matrix<Value_, Index_>& mat,
     const Block_* const block,
     const Block_ num_blocks,
-    const ModelGeneVariancesOptions& options
+    const ModelGeneVariancesBlockedOptions& options
 ) {
-    const bool do_average = options.compute_average /* for back-compatibility */ && options.block_average_policy != BlockAveragePolicy::NONE;
-    ModelGeneVariancesBlockedResults<Stat_> output(
-        mat.nrow(), // cast is safe, any tatami Index_ can always fit into a size_t.
-        num_blocks,
-        do_average,
-        options.trend
-    );
+    const bool do_average = options.block_average_policy != BlockAveragePolicy::NONE;
+    ModelGeneVariancesBlockedResults<Stat_> output(mat.nrow(), num_blocks, do_average, options.trend);
 
     ModelGeneVariancesBlockedBuffers<Stat_> buffers;
     sanisizer::resize(buffers.per_block, num_blocks);
